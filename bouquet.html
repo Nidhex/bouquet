@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eternal Bloom • Digital Flower Bouquet Centerpiece</title>
+  <!-- Google Fonts for luxury typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS CUSTOM PROPERTIES (DESIGN SYSTEM) */
+    @property --scale {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+    }
+
+    @property --rotate {
+      syntax: '<angle>';
+      inherits: true;
+      initial-value: 0deg;
+    }
+
+    :root {
+      /* Luxury Soft Pastel Palette */
+      --bg-dark: #0f0c15;
+      --bg-light: #1b1627;
+      
+      --rose-pink: #f4978e;
+      --rose-peach: #f8ad9d;
+      --rose-blush: #fbc5b2;
+      --peony-pink: #ffcad4;
+      --peony-cream: #ffe5ec;
+      --lily-white: #f7ebe8;
+      --lily-pink: #fae1dd;
+      --tulip-yellow: #ffe3a8;
+      --tulip-pink: #ffb5a7;
+      --lavender-purple: #c19ee0;
+      --lavender-light: #e8def8;
+      --daisy-white: #f8f9fa;
+      --daisy-yellow: #ffb703;
+      --wild-blue: #bde0fe;
+      --wild-gold: #ffd166;
+      --hydrangea-blue: #a2d2ff;
+      --hydrangea-purple: #cdb4db;
+      
+      /* Foliage & Structure */
+      --stem-green: #5a6f62;
+      --leaf-green-1: #839788;
+      --leaf-green-2: #a5a58d;
+      --leaf-dark: #6b705c;
+      
+      /* Metallic Gold */
+      --gold-dark: #ee9b00;
+      --gold-mid: #ffd166;
+      --gold-light: #e9d8a6;
+      
+      /* Animation Timing */
+      --ease-bloom: cubic-bezier(0.34, 1.56, 0.64, 1);     /* Elastic bounce */
+      --ease-stem: cubic-bezier(0.25, 1, 0.5, 1);         /* Smooth deceleration */
+      --ease-ribbon: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      
+      /* Mouse Parallax Coordinates */
+      --mx: 0px;
+      --my: 0px;
+    }
+
+    /* BASE RESET & STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at center, var(--bg-light) 0%, var(--bg-dark) 100%);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* BACKGROUND GLOW BLOBS */
+    .glow-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .glow-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.22;
+      mix-blend-mode: screen;
+      transform: translate(0, 0);
+      animation: floatGlow 20s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--rose-pink) 0%, rgba(244, 151, 142, 0) 70%);
+      top: -10%;
+      left: 5%;
+      animation-duration: 25s;
+    }
+
+    .blob-2 {
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, var(--lavender-purple) 0%, rgba(193, 158, 224, 0) 70%);
+      bottom: -15%;
+      right: -5%;
+      animation-duration: 30s;
+    }
+
+    .blob-3 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--gold-mid) 0%, rgba(255, 209, 102, 0) 70%);
+      top: 35%;
+      left: 45%;
+      animation-duration: 18s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(60px, -40px) scale(1.15); }
+      100% { transform: translate(-40px, 50px) scale(0.9); }
+    }
+
+    /* INTERACTIVE CANVAS FOR PARTICLES */
+    #particleCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 3;
+      padding: 10px;
+    }
+
+    /* SVG VIEWPORT AND PARALLAX WRAPPER */
+    .svg-wrapper {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      max-height: 850px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bouquet-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 720px;
+      overflow: visible;
+      filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.55));
+    }
+
+    /* UI CONTROLS & CAPTION */
+    .ui-overlay {
+      position: absolute;
+      bottom: 2.5vh;
+      width: 90%;
+      max-width: 550px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1.8s var(--ease-stem) 1.2s forwards;
+    }
+
+    .quote-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 16px 32px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      width: 100%;
+      transition: all 0.5s ease;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 6px;
+      min-height: 40px;
+      transition: opacity 0.4s ease;
+    }
+
+    .quote-author {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      opacity: 0.8;
+      transition: opacity 0.4s ease;
+    }
+
+    .bloom-btn {
+      margin-top: 12px;
+      background: linear-gradient(135deg, var(--gold-mid) 0%, var(--gold-dark) 100%);
+      color: #0d0a10;
+      border: none;
+      padding: 11px 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(238, 155, 0, 0.25),
+                  0 0 0 1px rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      outline: none;
+    }
+
+    .bloom-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(238, 155, 0, 0.45),
+                  0 0 0 3px rgba(255, 209, 102, 0.2);
+    }
+
+    .bloom-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 15px rgba(238, 155, 0, 0.3);
+    }
+
+    /* ANIMATIONS SETUP */
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* PARALLAX LAYER INDEPENDENCE */
+    .parallax-layer {
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* SVG COMPONENT ANIMATIONS */
+    
+    /* Stems (Dashoffset Draw In) */
+    .bloom-active .stem-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawStem 2.2s var(--ease-stem) var(--stem-delay, 0s) forwards;
+    }
+
+    @keyframes drawStem {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Leaves (Scale & Rotate in) */
+    .leaf-group {
+      transform-box: fill-box;
+      transform-origin: center center;
+      --rotate: 0deg;
+      --scale: 0;
+      transform: rotate(var(--rotate)) scale(var(--scale));
+      opacity: 0;
+    }
+    .bloom-active .leaf-group {
+      animation: bloomLeaf 1.8s var(--ease-bloom) var(--leaf-delay, 1.8s) forwards;
+    }
+
+    @keyframes bloomLeaf {
+      from {
+        opacity: 0;
+        --scale: 0;
+        --rotate: var(--rot-start, 0deg);
+      }
+      to {
+        opacity: 0.9;
+        --scale: 1;
+        --rotate: var(--rot-end, 0deg);
+      }
+    }
+
+    /* Wrapping Paper (Scale up and fade in from base) */
+    .wrap-piece {
+      transform: scale(0.6) translateY(100px);
+      transform-origin: 400px 750px;
+      opacity: 0;
+      transition: all 1.8s var(--ease-stem);
+    }
+    .bloom-active .wrap-piece {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      transition-delay: var(--wrap-delay, 1.5s);
+    }
+
+    /* Flower Isolation and Local Transforms */
+    .flower {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .petal {
+      transform-box: fill-box;
+      transform-origin: center center;
+      --rotate: 0deg;
+      --scale: 0;
+      transform: rotate(var(--rotate)) scale(var(--scale));
+      opacity: 0;
+    }
+    .bloom-active .petal {
+      animation: bloom 1.6s var(--ease-bloom) var(--petal-delay, 3s) forwards;
+    }
+
+    @keyframes bloom {
+      from {
+        opacity: 0;
+        --scale: 0;
+      }
+      to {
+        opacity: 1;
+        --scale: 1;
+      }
+    }
+
+    /* Flower Center Elements */
+    .flower-center {
+      transform-box: fill-box;
+      transform-origin: center center;
+      --scale: 0;
+      transform: scale(var(--scale));
+      opacity: 0;
+    }
+    .bloom-active .flower-center {
+      animation: bloom 1.2s var(--ease-bloom) var(--center-delay, 3.8s) forwards;
+    }
+
+    /* Golden Ribbon Bow (Dashoffset + Scale-up bounce) */
+    .ribbon-loop, .ribbon-knot {
+      transform-box: fill-box;
+      transform-origin: center center;
+      --scale: 0;
+      transform: scale(var(--scale));
+      opacity: 0;
+    }
+    .bloom-active .ribbon-loop, .bloom-active .ribbon-knot {
+      animation: bloom 1.4s var(--ease-bloom) var(--ribbon-delay, 4.8s) forwards;
+    }
+
+    .ribbon-tail {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+    }
+    .bloom-active .ribbon-tail {
+      animation: drawStem 1.5s ease-in-out var(--ribbon-delay, 4.8s) forwards;
+    }
+
+    /* Ambient Sparkles (Fades in, blinks gently) */
+    .sparkle {
+      opacity: 0;
+      transform: scale(0);
+      transform-origin: var(--sp-x) var(--sp-y);
+    }
+    .bloom-active .sparkle {
+      animation: sparkleGlow 4s ease-in-out var(--sp-delay, 5.5s) infinite alternate;
+    }
+    @keyframes sparkleGlow {
+      0% { opacity: 0; transform: scale(0) rotate(0deg); }
+      15% { opacity: 0.9; transform: scale(1) rotate(45deg); }
+      85% { opacity: 0.9; transform: scale(1) rotate(135deg); }
+      100% { opacity: 0; transform: scale(0) rotate(180deg); }
+    }
+
+    /* Organic Idle Floating Sway (Swaying stems after bloom is complete) */
+    .idle-sway-bg {
+      transform-origin: 400px 750px;
+      animation: floatBouquetBack 14s ease-in-out infinite alternate;
+    }
+    .idle-sway-fg {
+      transform-origin: 400px 750px;
+      animation: floatBouquetFront 12s ease-in-out infinite alternate;
+    }
+    
+    @keyframes floatBouquetBack {
+      0% { transform: rotate(-0.8deg) translateY(0); }
+      50% { transform: rotate(0.8deg) translateY(-2px); }
+      100% { transform: rotate(-0.8deg) translateY(0); }
+    }
+    @keyframes floatBouquetFront {
+      0% { transform: rotate(0.6deg) translate(0px, 0px); }
+      50% { transform: rotate(-0.6deg) translate(2px, -3px); }
+      100% { transform: rotate(0.6deg) translate(0px, 0px); }
+    }
+
+    /* Floating micro sways on individual heads */
+    .head-sway-slow {
+      transform-origin: center;
+      animation: individualSway 7s ease-in-out infinite alternate;
+    }
+    .head-sway-fast {
+      transform-origin: center;
+      animation: individualSway 5s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes individualSway {
+      0% { transform: rotate(-1.5deg); }
+      100% { transform: rotate(1.5deg); }
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 768px) {
+      .svg-wrapper {
+        height: 65vh;
+      }
+      .quote-card {
+        padding: 14px 20px;
+      }
+      .quote-text {
+        font-size: 1rem;
+      }
+      .bloom-btn {
+        padding: 10px 24px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body id="app" class="bloom-active">
+
+  <!-- Background Ambient Glow -->
+  <div class="glow-container">
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+  </div>
+
+  <!-- Canvas for Magical Floating Star Motes -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Content Container -->
+  <div class="container">
+    
+    <!-- SVG digital bouquet canvas -->
+    <div class="svg-wrapper">
+      <svg class="bouquet-svg" id="bouquetSvg" viewBox="0 0 800 800">
+        
+        <defs>
+          <!-- Drop Shadows -->
+          <filter id="shadow-heavy" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+          </filter>
+          <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.25"/>
+          </filter>
+          <filter id="glow-sparkle" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 2 -0.1"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <!-- Gradients -->
+          <linearGradient id="leafGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--leaf-green-1)"/>
+            <stop offset="100%" stop-color="var(--leaf-dark)"/>
+          </linearGradient>
+          <linearGradient id="leafGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--leaf-green-2)"/>
+            <stop offset="100%" stop-color="var(--stem-green)"/>
+          </linearGradient>
+
+          <!-- Flower Gradients -->
+          <radialGradient id="roseGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff0f0"/>
+            <stop offset="35%" stop-color="var(--rose-pink)"/>
+            <stop offset="100%" stop-color="#cc5a50"/>
+          </radialGradient>
+          <radialGradient id="peonyBlush" cx="45%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fff0f5"/>
+            <stop offset="50%" stop-color="var(--peony-pink)"/>
+            <stop offset="100%" stop-color="#e0929f"/>
+          </radialGradient>
+          <radialGradient id="peonyCream" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="60%" stop-color="var(--peony-cream)"/>
+            <stop offset="100%" stop-color="#eac4d5"/>
+          </radialGradient>
+          <linearGradient id="lilyGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="var(--lily-white)"/>
+            <stop offset="70%" stop-color="var(--lily-pink)"/>
+            <stop offset="100%" stop-color="#e8a598"/>
+          </linearGradient>
+          <linearGradient id="tulipYellowGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#ffb703"/>
+            <stop offset="60%" stop-color="var(--tulip-yellow)"/>
+            <stop offset="100%" stop-color="#ffdd8f"/>
+          </linearGradient>
+          <linearGradient id="tulipPinkGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#ff85a1"/>
+            <stop offset="70%" stop-color="var(--tulip-pink)"/>
+            <stop offset="100%" stop-color="#ffd1dc"/>
+          </linearGradient>
+          <linearGradient id="lavenderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--lavender-purple)"/>
+            <stop offset="100%" stop-color="var(--lavender-light)"/>
+          </linearGradient>
+          <radialGradient id="daisyCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffee32"/>
+            <stop offset="80%" stop-color="var(--daisy-yellow)"/>
+            <stop offset="100%" stop-color="#e36414"/>
+          </radialGradient>
+          <radialGradient id="hydrangeaGradB" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff0f5"/>
+            <stop offset="70%" stop-color="var(--hydrangea-blue)"/>
+            <stop offset="100%" stop-color="#72efdd"/>
+          </radialGradient>
+          <radialGradient id="hydrangeaGradP" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="70%" stop-color="var(--hydrangea-purple)"/>
+            <stop offset="100%" stop-color="#b8c0ff"/>
+          </radialGradient>
+          
+          <!-- Ribbon (Gold Metallic) -->
+          <linearGradient id="goldLinear" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--gold-light)"/>
+            <stop offset="30%" stop-color="var(--gold-mid)"/>
+            <stop offset="70%" stop-color="var(--gold-dark)"/>
+            <stop offset="100%" stop-color="var(--gold-light)"/>
+          </linearGradient>
+          <radialGradient id="goldRadial" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#fff1c5"/>
+            <stop offset="50%" stop-color="var(--gold-mid)"/>
+            <stop offset="100%" stop-color="var(--gold-dark)"/>
+          </radialGradient>
+
+          <!-- Wrapping Paper Gradients -->
+          <linearGradient id="wrapBackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255, 230, 235, 0.26)"/>
+            <stop offset="50%" stop-color="rgba(255, 255, 255, 0.13)"/>
+            <stop offset="100%" stop-color="rgba(25, 20, 35, 0.45)"/>
+          </linearGradient>
+          <linearGradient id="wrapFrontGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255, 255, 255, 0.28)"/>
+            <stop offset="40%" stop-color="rgba(255, 240, 245, 0.18)"/>
+            <stop offset="100%" stop-color="rgba(255, 220, 225, 0.08)"/>
+          </linearGradient>
+          <linearGradient id="wrapFrontGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255, 255, 255, 0.24)"/>
+            <stop offset="40%" stop-color="rgba(255, 240, 245, 0.16)"/>
+            <stop offset="100%" stop-color="rgba(255, 220, 225, 0.05)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ==================== PARALLAX LAYER 0: BACKGROUND WRAPPING ==================== -->
+        <g class="parallax-layer idle-sway-bg" data-depth="0.04">
+          <!-- Backing Sheet wrapping paper (Centering adjusted for 800x800) -->
+          <path class="wrap-piece" style="--wrap-delay: 1.4s;" 
+                d="M 400 760 L 80 450 C 30 380 50 180 160 100 C 260 180 340 280 400 360 C 460 280 540 180 640 100 C 750 180 770 380 720 450 Z" 
+                fill="url(#wrapBackGrad)" filter="url(#shadow-heavy)" />
+        </g>
+
+        <!-- ==================== PARALLAX LAYER 1: STEMS & BACK LEAVES ==================== -->
+        <g class="parallax-layer idle-sway-bg" data-depth="0.08">
+          <!-- Leaf growth back layers -->
+          <g class="leaves-back">
+            <g transform="translate(240, 560)">
+              <g class="leaf-group" style="--rot-start: -60deg; --rot-end: -35deg; --leaf-delay: 2.1s;">
+                <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                <path d="M 0 0 C -25 -15 -35 -45 -25 -65 C -15 -85 20 -80 25 -55 C 30 -30 15 -10 0 0 Z" fill="url(#leafGrad1)" opacity="0.8" />
+              </g>
+            </g>
+            <g transform="translate(560, 560)">
+              <g class="leaf-group" style="--rot-start: 60deg; --rot-end: 35deg; --leaf-delay: 2.2s;">
+                <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                <path d="M 0 0 C 25 -15 35 -45 25 -65 C 15 -85 -20 -80 -25 -55 C -30 -30 -15 -10 0 0 Z" fill="url(#leafGrad1)" opacity="0.8" />
+              </g>
+            </g>
+            <g transform="translate(300, 440)">
+              <g class="leaf-group" style="--rot-start: -45deg; --rot-end: -15deg; --leaf-delay: 2.3s;">
+                <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                <path d="M 0 0 C -20 -10 -30 -35 -20 -55 C -10 -75 15 -70 20 -50 C 25 -30 10 -10 0 0 Z" fill="url(#leafGrad2)" opacity="0.85" />
+              </g>
+            </g>
+            <g transform="translate(500, 440)">
+              <g class="leaf-group" style="--rot-start: 45deg; --rot-end: 15deg; --leaf-delay: 2.4s;">
+                <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                <path d="M 0 0 C 20 -10 30 -35 20 -55 C 10 -75 -15 -70 -20 -50 C -25 -30 -10 -10 0 0 Z" fill="url(#leafGrad2)" opacity="0.85" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Stems drawn progressively -->
+          <g class="stems" stroke="var(--stem-green)" stroke-width="4.5" stroke-linecap="round" fill="none">
+            <!-- 35 Stems coordinates mapping -->
+            <path class="stem-path" style="--stem-delay: 0.7s;" d="M 400 750 Q 405 450 400 180" />
+            <path class="stem-path" style="--stem-delay: 0.8s;" d="M 400 750 Q 395 500 400 270" />
+            <path class="stem-path" style="--stem-delay: 0.6s;" d="M 400 750 L 400 370" />
+            <path class="stem-path" style="--stem-delay: 0.9s;" d="M 400 750 Q 400 600 400 470" />
+            <path class="stem-path" style="--stem-delay: 1.0s;" d="M 400 750 C 360 680 300 500 300 360" />
+            <path class="stem-path" style="--stem-delay: 1.0s;" d="M 400 750 C 440 680 500 500 500 360" />
+            <path class="stem-path" style="--stem-delay: 1.1s;" d="M 400 750 C 370 650 280 550 280 460" />
+            <path class="stem-path" style="--stem-delay: 1.1s;" d="M 400 750 C 430 650 520 550 520 460" />
+            <path class="stem-path" style="--stem-delay: 0.8s;" d="M 400 750 C 320 620 290 420 290 240" />
+            <path class="stem-path" style="--stem-delay: 0.9s;" d="M 400 750 C 480 620 510 420 510 240" />
+            <path class="stem-path" style="--stem-delay: 1.2s;" d="M 400 750 C 310 650 210 500 210 330" />
+            <path class="stem-path" style="--stem-delay: 1.2s;" d="M 400 750 C 490 650 590 500 590 330" />
+            <path class="stem-path" style="--stem-delay: 1.3s;" d="M 400 750 C 290 640 170 460 170 230" />
+            <path class="stem-path" style="--stem-delay: 1.3s;" d="M 400 750 C 510 640 630 460 630 230" />
+            <path class="stem-path" style="--stem-delay: 1.4s;" d="M 400 750 C 340 600 320 400 320 210" />
+            <path class="stem-path" style="--stem-delay: 1.4s;" d="M 400 750 C 460 600 480 400 480 210" />
+            <path class="stem-path" style="--stem-delay: 1.1s;" d="M 400 750 Q 360 550 350 310" />
+            <path class="stem-path" style="--stem-delay: 1.1s;" d="M 400 750 Q 440 550 450 310" />
+            <path class="stem-path" style="--stem-delay: 1.3s;" d="M 400 750 C 310 600 230 450 230 290" />
+            <path class="stem-path" style="--stem-delay: 1.3s;" d="M 400 750 C 490 600 570 450 570 290" />
+            <path class="stem-path" style="--stem-delay: 1.4s;" d="M 400 750 Q 360 600 330 420" />
+            <path class="stem-path" style="--stem-delay: 1.4s;" d="M 400 750 Q 440 600 470 420" />
+            <path class="stem-path" style="--stem-delay: 0.5s;" d="M 400 750 C 310 600 220 400 250 110" stroke-width="2.5" />
+            <path class="stem-path" style="--stem-delay: 0.6s;" d="M 400 750 C 490 600 580 400 550 110" stroke-width="2.5" />
+            <path class="stem-path" style="--stem-delay: 0.7s;" d="M 400 750 C 330 550 280 350 310 90" stroke-width="2.5" />
+            <path class="stem-path" style="--stem-delay: 0.8s;" d="M 400 750 C 470 550 520 350 490 90" stroke-width="2.5" />
+            <path class="stem-path" style="--stem-delay: 1.5s;" d="M 400 750 C 300 680 190 580 190 440" stroke-width="3" />
+            <path class="stem-path" style="--stem-delay: 1.5s;" d="M 400 750 C 500 680 610 580 610 440" stroke-width="3" />
+            <path class="stem-path" style="--stem-delay: 1.6s;" d="M 400 750 C 340 680 290 600 290 520" stroke-width="3.5" />
+            <path class="stem-path" style="--stem-delay: 1.6s;" d="M 400 750 C 460 680 510 600 510 520" stroke-width="3.5" />
+            <path class="stem-path" style="--stem-delay: 1.7s;" d="M 400 750 Q 370 650 360 510" stroke-width="3" />
+            <path class="stem-path" style="--stem-delay: 1.7s;" d="M 400 750 Q 430 650 440 510" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- ==================== PARALLAX LAYER 2: BACKGROUND FILLERS (LAVENDER) ==================== -->
+        <g class="parallax-layer idle-sway-bg" data-depth="0.12">
+          
+          <!-- LAVENDER STEM 1 (Back Left: 250, 110) -->
+          <g transform="translate(250, 110) rotate(-15)">
+            <g class="flower head-sway-slow">
+              <g transform="translate(0, 0)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.1s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.1s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.15s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+              <g transform="translate(0, -14)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.2s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.2s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.25s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-5.5" rx="2.8" ry="4.5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+              <g transform="translate(0, -28)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.3s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-5" rx="2.8" ry="4.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.3s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-5" rx="2.8" ry="4.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.35s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-5" rx="2.5" ry="4.2" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- LAVENDER STEM 2 (Back Right: 550, 110) -->
+          <g transform="translate(550, 110) rotate(15)">
+            <g class="flower head-sway-slow">
+              <g transform="translate(0, 0)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.2s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.2s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.25s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+              <g transform="translate(0, -14)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.3s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.3s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.35s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-5.5" rx="2.8" ry="4.5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- LAVENDER STEM 3 (Mid Left Back: 310, 90) -->
+          <g transform="translate(310, 90) rotate(-5)">
+            <g class="flower head-sway-fast">
+              <g transform="translate(0, 0)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.3s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.3s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+              <g transform="translate(0, -14)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.4s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.4s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- LAVENDER STEM 4 (Mid Right Back: 490, 90) -->
+          <g transform="translate(490, 90) rotate(5)">
+            <g class="flower head-sway-fast">
+              <g transform="translate(0, 0)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.4s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.4s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.5" ry="5.5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+              <g transform="translate(0, -14)">
+                <g class="petal" style="--rotate: -30deg; --petal-delay: 2.5s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.5s;">
+                  <circle cx="0" cy="0" r="15" fill="none" opacity="0" pointer-events="none"/>
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="url(#lavenderGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- ==================== PARALLAX LAYER 3: BACK MAIN FLOWERS (LILY & PEONIES) ==================== -->
+        <g class="parallax-layer idle-sway-fg" data-depth="0.16">
+          
+          <!-- TALL LILY (400, 180) -->
+          <g transform="translate(400 180)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.4s;">
+                  <circle cx="0" cy="0" r="70" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-35" rx="10" ry="32" fill="url(#lilyGrad)" />
+                  <path d="M 0 0 C -3 -20 -5 -45 -1 -65" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none" />
+                </g>
+                <g class="petal" style="--rotate: 60deg; --petal-delay: 2.45s;">
+                  <circle cx="0" cy="0" r="70" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-35" rx="10" ry="32" fill="url(#lilyGrad)" />
+                  <path d="M 0 0 C -3 -20 -5 -45 -1 -65" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none" />
+                </g>
+                <g class="petal" style="--rotate: 120deg; --petal-delay: 2.5s;">
+                  <circle cx="0" cy="0" r="70" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-35" rx="10" ry="32" fill="url(#lilyGrad)" />
+                  <path d="M 0 0 C -3 -20 -5 -45 -1 -65" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 2.55s;">
+                  <circle cx="0" cy="0" r="70" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-35" rx="10" ry="32" fill="url(#lilyGrad)" />
+                  <path d="M 0 0 C -3 -20 -5 -45 -1 -65" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none" />
+                </g>
+                <g class="petal" style="--rotate: 240deg; --petal-delay: 2.6s;">
+                  <circle cx="0" cy="0" r="70" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-35" rx="10" ry="32" fill="url(#lilyGrad)" />
+                  <path d="M 0 0 C -3 -20 -5 -45 -1 -65" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none" />
+                </g>
+                <g class="petal" style="--rotate: 300deg; --petal-delay: 2.65s;">
+                  <circle cx="0" cy="0" r="70" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-35" rx="10" ry="32" fill="url(#lilyGrad)" />
+                  <path d="M 0 0 C -3 -20 -5 -45 -1 -65" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none" />
+                </g>
+                <g class="flower-center" style="--center-delay: 2.8s;">
+                  <path d="M 0 0 Q -2 -18 -4 -30" stroke="#7ea172" stroke-width="2" fill="none" />
+                  <circle cx="-4" cy="-30" r="2.8" fill="#52794c" />
+                  <g stroke="#f5c2b3" stroke-width="1.2" fill="none">
+                    <path d="M 0 0 Q -8 -10 -14 -18" /><path d="M 0 0 Q -2 -12 -4 -22" />
+                    <path d="M 0 0 Q 6 -10 11 -20" /><path d="M 0 0 Q 9 -3 15 -10" />
+                  </g>
+                  <rect x="-16" y="-20" width="4" height="2" rx="0.8" transform="rotate(-15, -16, -20)" fill="#ee9b00" />
+                  <rect x="-6" y="-24" width="4" height="2" rx="0.8" transform="rotate(-30, -6, -24)" fill="#ee9b00" />
+                  <rect x="9" y="-22" width="4" height="2" rx="0.8" transform="rotate(30, 9, -22)" fill="#ee9b00" />
+                  <rect x="13" y="-12" width="4" height="2" rx="0.8" transform="rotate(45, 13, -12)" fill="#ee9b00" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- PEONY - CENTER-UPPER (400, 270) -->
+          <g transform="translate(400, 270)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <!-- Peony outer petals (8 petals) -->
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.0s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 45deg; --petal-delay: 3.05s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 90deg; --petal-delay: 3.1s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.15s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 225deg; --petal-delay: 3.25s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 270deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 315deg; --petal-delay: 3.35s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <!-- Peony center ruffles -->
+                <g class="flower-center" style="--center-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="8" fill="#ee9b00" opacity="0.2" />
+                  <path d="M -4 -4 C -8 -8 -6 -12 -1 -10 C 3 -7 1 -2 -4 -4 Z" fill="#ffe5ec" />
+                  <path d="M 3 -2 C 6 -6 9 -4 7 0 C 4 2 0 1 3 -2 Z" fill="#fff0f5" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- LEFT PEONY - TALL (290, 240) -->
+          <g transform="translate(290, 240)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.7s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 60deg; --petal-delay: 2.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 120deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.0s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 240deg; --petal-delay: 3.1s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 300deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="flower-center" style="--center-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="8" fill="#ee9b00" opacity="0.2" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- RIGHT PEONY - TALL (510, 240) -->
+          <g transform="translate(510, 240)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 2.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 90deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 150deg; --petal-delay: 3.0s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 210deg; --petal-delay: 3.1s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 270deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 330deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="flower-center" style="--center-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="8" fill="#ee9b00" opacity="0.2" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- TULIP - INNER LEFT (320, 210) -->
+          <g transform="translate(320 210)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipPinkGrad)" />
+                </g>
+                <g class="petal" style="--rotate: -20deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipPinkGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 20deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipPinkGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- TULIP - INNER RIGHT (480, 210) -->
+          <g transform="translate(480 210)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipYellowGrad)" />
+                </g>
+                <g class="petal" style="--rotate: -20deg; --petal-delay: 3.0s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipYellowGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 20deg; --petal-delay: 3.0s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipYellowGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- ==================== PARALLAX LAYER 4: MIDDLE FLOWERS (DAISIES & TULIPS) ==================== -->
+        <g class="parallax-layer idle-sway-fg" data-depth="0.22">
+          
+          <!-- LEFT TULIP (170, 230) -->
+          <g transform="translate(170 230) rotate(-25)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipYellowGrad)" />
+                </g>
+                <g class="petal" style="--rotate: -20deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipYellowGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 20deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipYellowGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+ 
+          <!-- RIGHT TULIP (630, 230) -->
+          <g transform="translate(630 230) rotate(25)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 2.9s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipPinkGrad)" />
+                </g>
+                <g class="petal" style="--rotate: -20deg; --petal-delay: 3.0s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipPinkGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 20deg; --petal-delay: 3.0s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -15 -25 C -15 -48 -10 -55 0 -55 C 10 -55 15 -48 15 -25 C 15 -2 8 0 0 0 Z" fill="url(#tulipPinkGrad)" />
+                </g>
+              </g>
+            </g>
+          </g>
+ 
+          <!-- LEFT-MID PEONY (210, 330) -->
+          <g transform="translate(210, 330)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.1s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 90deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="petal" style="--rotate: 270deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyBlush)" />
+                </g>
+                <g class="flower-center" style="--center-delay: 3.6s;">
+                  <circle cx="0" cy="0" r="8" fill="#ee9b00" opacity="0.2" />
+                </g>
+              </g>
+            </g>
+          </g>
+ 
+          <!-- RIGHT-MID PEONY (590, 330) -->
+          <g transform="translate(590, 330)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 45deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 225deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="petal" style="--rotate: 315deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -22 -22 C -32 -32 -20 -48 0 -48 C 20 -48 32 -32 22 -22 C 12 -12 10 0 0 0 Z" fill="url(#peonyCream)" />
+                </g>
+                <g class="flower-center" style="--center-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="8" fill="#ee9b00" opacity="0.2" />
+                </g>
+              </g>
+            </g>
+          </g>
+ 
+          <!-- DAISY 1 (350, 310) -->
+          <g transform="translate(350, 310)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.1s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 45deg; --petal-delay: 3.15s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 90deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.25s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 225deg; --petal-delay: 3.35s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 270deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 315deg; --petal-delay: 3.45s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.6s;" cx="0" cy="0" r="10.5" fill="url(#daisyCenter)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- DAISY 2 (450, 310) -->
+          <g transform="translate(450, 310)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 45deg; --petal-delay: 3.25s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 90deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.35s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 225deg; --petal-delay: 3.45s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 270deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 315deg; --petal-delay: 3.55s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.7s;" cx="0" cy="0" r="10.5" fill="url(#daisyCenter)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- DAISY 3 (230, 290) -->
+          <g transform="translate(230, 290) scale(0.9)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 15deg; --petal-delay: 3.15s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 75deg; --petal-delay: 3.25s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.35s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 195deg; --petal-delay: 3.45s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 255deg; --petal-delay: 3.55s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 315deg; --petal-delay: 3.65s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.8s;" cx="0" cy="0" r="10.5" fill="url(#daisyCenter)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- DAISY 4 (570, 290) -->
+          <g transform="translate(570, 290) scale(0.9)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 15deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 75deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 195deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 255deg; --petal-delay: 3.6s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 315deg; --petal-delay: 3.70s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.85s;" cx="0" cy="0" r="10.5" fill="url(#daisyCenter)" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- ==================== PARALLAX LAYER 5: FOREGROUND MAIN LAYER (ROSES & HYDRANGEAS) ==================== -->
+        <g class="parallax-layer idle-sway-fg" data-depth="0.28">
+                   <!-- CENTRAL MAJESTIC QUEEN ROSE (400, 370) -->
+          <g transform="translate(400, 370)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-heavy)">
+                <!-- Rose Layer 1 (Outer) -->
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 60deg; --petal-delay: 3.55s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 120deg; --petal-delay: 3.6s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.65s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 240deg; --petal-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 300deg; --petal-delay: 3.75s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+
+                <!-- Rose Layer 2 (Middle) -->
+                <g class="petal" style="--rotate: 36deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -20 -20 C -20 -34 -10 -40 0 -40 C 10 -40 20 -34 20 -20 C 20 -6 12 0 0 0 C -12 0 -20 -6 -20 -20 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 108deg; --petal-delay: 3.84s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -20 -20 C -20 -34 -10 -40 0 -40 C 10 -40 20 -34 20 -20 C 20 -6 12 0 0 0 C -12 0 -20 -6 -20 -20 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.88s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -20 -20 C -20 -34 -10 -40 0 -40 C 10 -40 20 -34 20 -20 C 20 -6 12 0 0 0 C -12 0 -20 -6 -20 -20 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 252deg; --petal-delay: 3.92s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -20 -20 C -20 -34 -10 -40 0 -40 C 10 -40 20 -34 20 -20 C 20 -6 12 0 0 0 C -12 0 -20 -6 -20 -20 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 324deg; --petal-delay: 3.96s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -20 -20 C -20 -34 -10 -40 0 -40 C 10 -40 20 -34 20 -20 C 20 -6 12 0 0 0 C -12 0 -20 -6 -20 -20 Z" fill="url(#roseGrad)" />
+                </g>
+                
+                <!-- Core tight spiral -->
+                <circle class="flower-center" style="--center-delay: 4.4s;" cx="0" cy="-6" r="4.5" fill="#a83a32" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- LOWER ROSE (400, 470) -->
+          <g transform="translate(400, 470)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-heavy)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.6s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 120deg; --petal-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 240deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.3s;" cx="0" cy="-6" r="4.5" fill="#a83a32" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- LEFT ROSE (300, 360) -->
+          <g transform="translate(300, 360)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-heavy)">
+                <g class="petal" style="--rotate: 15deg; --petal-delay: 3.6s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 255deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.2s;" cx="0" cy="-6" r="4.5" fill="#a83a32" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- RIGHT ROSE (500, 360) -->
+          <g transform="translate(500, 360)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-heavy)">
+                <g class="petal" style="--rotate: -15deg; --petal-delay: 3.65s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 105deg; --petal-delay: 3.75s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 225deg; --petal-delay: 3.85s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.2s;" cx="0" cy="-6" r="4.5" fill="#a83a32" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- LOWER LEFT ROSE (280, 460) -->
+          <g transform="translate(280, 460) scale(0.95)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-heavy)">
+                <g class="petal" style="--rotate: 15deg; --petal-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 135deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 255deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.3s;" cx="0" cy="-6" r="4.5" fill="#a83a32" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- LOWER RIGHT ROSE (520, 460) scale(0.95) -->
+          <g transform="translate(520, 460) scale(0.95)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-heavy)">
+                <g class="petal" style="--rotate: -15deg; --petal-delay: 3.75s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 105deg; --petal-delay: 3.85s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <g class="petal" style="--rotate: 225deg; --petal-delay: 3.95s;">
+                  <circle cx="0" cy="0" r="55" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M -25 -25 C -25 -42 -12 -50 0 -50 C 12 -50 25 -42 25 -25 C 25 -8 15 0 0 0 C -15 0 -25 -8 -25 -25 Z" fill="url(#roseGrad)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.3s;" cx="0" cy="-6" r="4.5" fill="#a83a32" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- HYDRANGEA CLUSTER LEFT (190, 440) (10 small florets) -->
+          <g transform="translate(190, 440)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <!-- Floret 1 (0,0) -->
+                <g transform="translate(0, 0)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.5s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.52s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.54s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.56s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.7s;" />
+                </g>
+                <!-- Floret 2 (-16, -16) -->
+                <g transform="translate(-16, -16)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.6s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.62s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.64s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.66s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.8s;" />
+                </g>
+                <!-- Floret 3 (16, -16) -->
+                <g transform="translate(16, -16)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.65s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.67s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.69s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.71s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.85s;" />
+                </g>
+                <!-- Floret 4 (-20, 10) -->
+                <g transform="translate(-20, 10)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.7s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.72s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.74s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.76s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.9s;" />
+                </g>
+                <!-- Floret 5 (20, 10) -->
+                <g transform="translate(20, 10)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.75s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.77s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.79s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.81s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.95s;" />
+                </g>
+              </g>
+            </g>
+          </g>
+ 
+          <!-- HYDRANGEA CLUSTER RIGHT (610, 440) -->
+          <g transform="translate(610, 440)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g transform="translate(0, 0)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.5s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.52s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.54s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.56s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.7s;" />
+                </g>
+                <g transform="translate(-16, -16)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.6s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.62s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.64s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.66s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.8s;" />
+                </g>
+                <g transform="translate(16, -16)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.65s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.67s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.69s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.71s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.85s;" />
+                </g>
+                <g transform="translate(-20, 10)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.7s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.72s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.74s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.76s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradP)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.9s;" />
+                </g>
+                <g transform="translate(20, 10)">
+                  <g class="petal" style="--rotate: 0deg; --petal-delay: 3.75s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 90deg; --petal-delay: 3.77s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 180deg; --petal-delay: 3.79s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <g class="petal" style="--rotate: 270deg; --petal-delay: 3.81s;"><circle cx="0" cy="0" r="16" fill="none" opacity="0" /><ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="url(#hydrangeaGradB)" /></g>
+                  <circle cx="0" cy="0" r="1.5" fill="#fff" class="flower-center" style="--center-delay: 3.95s;" />
+                </g>
+              </g>
+            </g>
+          </g>
+ 
+          <!-- DAISY 5 (330, 420) scale(0.9) -->
+          <g transform="translate(330, 420) scale(0.9)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 60deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 120deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 180deg; --petal-delay: 3.6s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 240deg; --petal-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 300deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.95s;" cx="0" cy="0" r="10.5" fill="url(#daisyCenter)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- DAISY 6 (470, 420) scale(0.9) -->
+          <g transform="translate(470, 420) scale(0.9)">
+            <g class="flower head-sway-slow">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 30deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 90deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 150deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 210deg; --petal-delay: 3.6s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 270deg; --petal-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <g class="petal" style="--rotate: 330deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="45" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-22" rx="4" ry="16" fill="url(#daisy-white)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.95s;" cx="0" cy="0" r="10.5" fill="url(#daisyCenter)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- SMALL ACCENT WILDFLOWERS (FOREGROUND) -->
+          <!-- Blue wildflower 1 (290, 520) -->
+          <g transform="translate(290, 520)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.7s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-blue)" />
+                </g>
+                <g class="petal" style="--rotate: 72deg; --petal-delay: 3.75s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-blue)" />
+                </g>
+                <g class="petal" style="--rotate: 144deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-blue)" />
+                </g>
+                <g class="petal" style="--rotate: 216deg; --petal-delay: 3.85s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-blue)" />
+                </g>
+                <g class="petal" style="--rotate: 288deg; --petal-delay: 3.9s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-blue)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.1s;" cx="0" cy="0" r="4.5" fill="var(--wild-gold)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- Gold wildflower 2 (510, 520) -->
+          <g transform="translate(510, 520)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-gold)" />
+                </g>
+                <g class="petal" style="--rotate: 72deg; --petal-delay: 3.85s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-gold)" />
+                </g>
+                <g class="petal" style="--rotate: 144deg; --petal-delay: 3.9s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-gold)" />
+                </g>
+                <g class="petal" style="--rotate: 216deg; --petal-delay: 3.95s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-gold)" />
+                </g>
+                <g class="petal" style="--rotate: 288deg; --petal-delay: 4.0s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-15" rx="5" ry="10" fill="var(--wild-gold)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.2s;" cx="0" cy="0" r="4.5" fill="#e36414" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- Wildflower 3 (360, 510) -->
+          <g transform="translate(360, 510)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.8s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 72deg; --petal-delay: 3.85s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 144deg; --petal-delay: 3.9s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 216deg; --petal-delay: 3.95s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 288deg; --petal-delay: 4.0s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.15s;" cx="0" cy="0" r="3" fill="var(--daisy-yellow)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- Wildflower 4 (440, 510) -->
+          <g transform="translate(440, 510)">
+            <g class="flower head-sway-fast">
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.9s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 72deg; --petal-delay: 3.95s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 144deg; --petal-delay: 4.0s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 216deg; --petal-delay: 4.05s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <g class="petal" style="--rotate: 288deg; --petal-delay: 4.1s;">
+                  <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                  <ellipse cx="0" cy="-10" rx="3.5" ry="8" fill="var(--peony-cream)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 4.25s;" cx="0" cy="0" r="3" fill="var(--daisy-yellow)" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- CHERRY BLOSSOM TWIGS -->
+          <!-- Left Twig blossoms at (140, 380) -->
+          <g transform="translate(140, 380)">
+            <g class="flower head-sway-slow">
+              <g class="leaf-group" style="--rot-start: -40deg; --rot-end: -20deg; --leaf-delay: 2.5s;">
+                <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                <path d="M 0 0 C -10 -5 -15 -15 -10 -22 C -5 -28 8 -25 10 -18 C 12 -10 6 -4 0 0 Z" fill="url(#leafGrad2)" opacity="0.9" />
+              </g>
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.2s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 72deg; --petal-delay: 3.25s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 144deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 216deg; --petal-delay: 3.35s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 288deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.55s;" cx="0" cy="0" r="3" fill="#e07a5f" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- Right Twig blossoms at (660, 380) -->
+          <g transform="translate(660, 380)">
+            <g class="flower head-sway-slow">
+              <g class="leaf-group" style="--rot-start: 40deg; --rot-end: 20deg; --leaf-delay: 2.6s;">
+                <circle cx="0" cy="0" r="22" fill="none" opacity="0" pointer-events="none" />
+                <path d="M 0 0 C 10 -5 15 -15 10 -22 C 5 -28 -8 -25 -10 -18 C -12 -10 -6 -4 0 0 Z" fill="url(#leafGrad2)" opacity="0.9" />
+              </g>
+              <g filter="url(#shadow-soft)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.3s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 72deg; --petal-delay: 3.35s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 144deg; --petal-delay: 3.4s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 216deg; --petal-delay: 3.45s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <g class="petal" style="--rotate: 288deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="30" fill="none" opacity="0" pointer-events="none" />
+                  <path d="M 0 0 C -5 -8 -10 -15 -3 -18 C 0 -16 0 -18 0 -18 C 0 -18 0 -16 3 -18 C 10 -15 5 -8 0 0 Z" fill="var(--peony-pink)" />
+                </g>
+                <circle class="flower-center" style="--center-delay: 3.65s;" cx="0" cy="0" r="3" fill="#e07a5f" />
+              </g>
+            </g>
+          </g>
+ 
+          <!-- BABY'S BREATH EXTRA FILLERS -->
+          <!-- Left baby's breath at (250, 200) -->
+          <g transform="translate(250, 200)">
+            <g class="flower head-sway-slow">
+              <path d="M 0 40 Q -10 20 -5 0" stroke="var(--stem-green)" stroke-width="1.2" fill="none" />
+              <path d="M -5 0 Q -20 -10 -25 -22" stroke="var(--stem-green)" stroke-width="0.8" fill="none" />
+              <g transform="translate(-25, -22)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.45s;">
+                  <circle cx="0" cy="0" r="8" fill="none" opacity="0" pointer-events="none" />
+                  <circle cx="0" cy="-3" r="2.2" fill="#fff" opacity="0.9" filter="url(#glow-sparkle)" />
+                </g>
+              </g>
+            </g>
+          </g>
+          <!-- Right baby's breath at (550, 200) -->
+          <g transform="translate(550, 200)">
+            <g class="flower head-sway-slow">
+              <path d="M 0 40 Q 10 20 5 0" stroke="var(--stem-green)" stroke-width="1.2" fill="none" />
+              <path d="M 5 0 Q 20 -10 25 -22" stroke="var(--stem-green)" stroke-width="0.8" fill="none" />
+              <g transform="translate(25, -22)">
+                <g class="petal" style="--rotate: 0deg; --petal-delay: 3.5s;">
+                  <circle cx="0" cy="0" r="8" fill="none" opacity="0" pointer-events="none" />
+                  <circle cx="0" cy="-3" r="2.2" fill="#fff" opacity="0.9" filter="url(#glow-sparkle)" />
+                </g>
+              </g>
+            </g>
+          </g>g>
+        </g>
+
+        <!-- ==================== PARALLAX LAYER 6: FOREGROUND WRAPPING & GOLDEN RIBBON ==================== -->
+        <g class="parallax-layer idle-sway-bg" data-depth="0.10">
+          
+          <!-- Foreground Wrapping paper (Overlapping transparent sheets) -->
+          <!-- Left Front flap -->
+          <path class="wrap-piece" style="--wrap-delay: 1.6s;"
+                d="M 400 760 C 300 760 170 680 120 520 C 80 420 160 340 240 370 C 300 390 370 480 400 640 Z" 
+                fill="url(#wrapFrontGradL)" filter="url(#shadow-heavy)" opacity="0.88" />
+          
+          <!-- Right Front flap (over left wrap at base) -->
+          <path class="wrap-piece" style="--wrap-delay: 1.7s;"
+                d="M 400 760 C 500 760 630 680 680 520 C 720 420 640 340 560 370 C 500 390 430 480 400 640 Z" 
+                fill="url(#wrapFrontGradR)" filter="url(#shadow-heavy)" opacity="0.88" />
+
+          <!-- GOLDEN RIBBON ASSEMBLY (Center ribbon knot at 400, 600) -->
+          <g class="ribbon-assembly" filter="url(#shadow-soft)">
+            <!-- Ribbon Tails drawing in -->
+            <!-- Left tail -->
+            <path class="ribbon-tail" style="--ribbon-delay: 4.6s;"
+                  d="M 392 602 Q 350 670 310 750" stroke="url(#goldLinear)" stroke-width="8.5" stroke-linecap="round" fill="none" />
+            <path class="ribbon-tail" style="--ribbon-delay: 4.6s;"
+                  d="M 392 602 Q 350 670 310 750" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6" />
+            
+            <!-- Right tail -->
+            <path class="ribbon-tail" style="--ribbon-delay: 4.7s;"
+                  d="M 408 602 Q 450 670 490 750" stroke="url(#goldLinear)" stroke-width="8.5" stroke-linecap="round" fill="none" />
+            <path class="ribbon-tail" style="--ribbon-delay: 4.7s;"
+                  d="M 408 602 Q 450 670 490 750" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6" />
+
+            <!-- Left Loop popping up -->
+            <path class="ribbon-loop" style="--ribbon-delay: 4.9s;"
+                  d="M 395 600 C 340 560 280 580 280 615 C 280 650 330 640 395 600 Z" fill="url(#goldLinear)" stroke="#d4af37" stroke-width="1" />
+            
+            <!-- Right Loop popping up -->
+            <path class="ribbon-loop" style="--ribbon-delay: 5.0s;"
+                  d="M 405 600 C 460 560 520 580 520 615 C 520 650 470 640 405 600 Z" fill="url(#goldLinear)" stroke="#d4af37" stroke-width="1" />
+
+            <!-- Center knot -->
+            <rect class="ribbon-knot" style="--ribbon-delay: 5.1s;"
+                  x="386" y="590" width="28" height="20" rx="9" fill="url(#goldRadial)" stroke="#d4af37" stroke-width="1.2" />
+          </g>
+        </g>
+
+        <!-- ==================== PARALLAX LAYER 7: MAGICAL SPARKLES OVERLAY ==================== -->
+        <g class="parallax-layer" data-depth="0.35">
+          <!-- Sparkles relative to large centerpiece layout -->
+          <g class="sparkle" style="--sp-x: 300px; --sp-y: 200px; --sp-delay: 5.2s;">
+            <path d="M 300 190 Q 300 200 290 200 Q 300 200 300 210 Q 300 200 310 200 Q 300 200 300 190 Z" fill="#fff" filter="url(#glow-sparkle)" />
+          </g>
+          <g class="sparkle" style="--sp-x: 500px; --sp-y: 200px; --sp-delay: 5.6s;">
+            <path d="M 500 190 Q 500 200 490 200 Q 500 200 500 210 Q 500 200 510 200 Q 500 200 500 190 Z" fill="#ffe3a8" filter="url(#glow-sparkle)" />
+          </g>
+          <g class="sparkle" style="--sp-x: 400px; --sp-y: 120px; --sp-delay: 5.0s;">
+            <path d="M 400 110 Q 400 120 390 120 Q 400 120 400 130 Q 400 120 410 120 Q 400 120 400 110 Z" fill="#ffcad4" filter="url(#glow-sparkle)" />
+          </g>
+          <g class="sparkle" style="--sp-x: 210px; --sp-y: 350px; --sp-delay: 5.4s;">
+            <path d="M 210 340 Q 210 350 200 350 Q 210 350 210 360 Q 210 350 220 350 Q 210 350 210 340 Z" fill="#fff" filter="url(#glow-sparkle)" />
+          </g>
+          <g class="sparkle" style="--sp-x: 590px; --sp-y: 350px; --sp-delay: 5.8s;">
+            <path d="M 590 340 Q 590 350 580 350 Q 590 350 590 360 Q 590 350 600 350 Q 590 350 590 340 Z" fill="#e8def8" filter="url(#glow-sparkle)" />
+          </g>
+          <g class="sparkle" style="--sp-x: 400px; --sp-y: 440px; --sp-delay: 6.0s;">
+            <path d="M 400 430 Q 400 440 390 440 Q 400 440 400 450 Q 400 440 410 440 Q 400 440 400 430 Z" fill="#fff" filter="url(#glow-sparkle)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- UI Overlay (Quote and Control Buttons) -->
+    <div class="ui-overlay">
+      <div class="quote-card">
+        <p class="quote-text" id="quoteText">“Where flowers bloom, so does hope.”</p>
+        <p class="quote-author" id="quoteAuthor">Lady Bird Johnson</p>
+      </div>
+      <button class="bloom-btn" id="bloomBtn">Bloom Again</button>
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. LUXURY QUOTE GENERATOR
+       ========================================================================= */
+    const QUOTES = [
+      { text: "“Where flowers bloom, so does hope.”", author: "Lady Bird Johnson" },
+      { text: "“In the garden of life, you are the most beautiful bloom.”", author: "Eternal Design" },
+      { text: "“To plant a garden is to believe in tomorrow.”", author: "Audrey Hepburn" },
+      { text: "“Earth laughs in flowers.”", author: "Ralph Waldo Emerson" },
+      { text: "“Every flower blooms at its own pace.”", author: "Zen Wisdom" },
+      { text: "“Love is the flower you've got to let grow.”", author: "John Lennon" },
+      { text: "“Like flowers, we must find the strength to bloom through the dirt.”", author: "Unknown" },
+      { text: "“A flower does not think of competing with the flower next to it. It just blooms.”", author: "Zen Shin" }
+    ];
+
+    const quoteTextEl = document.getElementById("quoteText");
+    const quoteAuthorEl = document.getElementById("quoteAuthor");
+
+    function updateQuote() {
+      quoteTextEl.style.opacity = 0;
+      quoteAuthorEl.style.opacity = 0;
+      
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * QUOTES.length);
+        const selectedQuote = QUOTES[randomIndex];
+        quoteTextEl.textContent = selectedQuote.text;
+        quoteAuthorEl.textContent = selectedQuote.author;
+        
+        quoteTextEl.style.opacity = 1;
+        quoteAuthorEl.style.opacity = 1;
+      }, 400);
+    }
+
+    /* =========================================================================
+       2. CANVAS MAGICAL PARTICLE SYSTEM
+       ========================================================================= */
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    const particleCount = 75;
+
+    // Mouse coordinates tracking
+    const mouse = { x: null, y: null, targetX: null, targetY: null };
+
+    // Resize handler
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // Particle Object
+    class MoteParticle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * canvas.height;
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + 20;
+        this.radius = Math.random() * 2.0 + 0.6;
+        this.vx = Math.random() * 0.4 - 0.2;
+        this.vy = -(Math.random() * 0.7 + 0.3);
+        this.alpha = 0;
+        this.maxAlpha = Math.random() * 0.5 + 0.2;
+        this.fadeSpeed = Math.random() * 0.01 + 0.005;
+        this.color = Math.random() > 0.45 ? 'rgba(255, 214, 165,' : 'rgba(255, 200, 220,';
+        this.wiggleSpeed = Math.random() * 0.02 + 0.005;
+        this.wiggleRange = Math.random() * 1.5 + 0.5;
+        this.wigglePhase = Math.random() * Math.PI * 2;
+      }
+
+      update() {
+        this.x += this.vx + Math.sin(this.wigglePhase) * this.wiggleSpeed * this.wiggleRange;
+        this.y += this.vy;
+        this.wigglePhase += this.wiggleSpeed;
+
+        if (this.alpha < this.maxAlpha) {
+          this.alpha += this.fadeSpeed;
+        }
+
+        if (mouse.x !== null) {
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120) {
+            const force = (120 - dist) / 120;
+            const angle = Math.atan2(dy, dx);
+            this.vx += Math.cos(angle) * force * 0.15;
+            this.vy += Math.sin(angle) * force * 0.15;
+          }
+        }
+
+        this.vx *= 0.96;
+        if (this.vy < -1.2) this.vy *= 0.96;
+        if (this.vy > -0.2) this.vy = -(Math.random() * 0.4 + 0.3);
+
+        if (this.y < -20 || this.x < -20 || this.x > canvas.width + 20) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `${this.color}${this.alpha.toFixed(3)})`;
+        ctx.fill();
+        
+        if (this.radius > 1.3) {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = `${this.color}${(this.alpha * 0.25).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+    }
+
+    // Initialize particles
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new MoteParticle());
+      }
+    }
+    initParticles();
+
+    // Canvas animation loop
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* =========================================================================
+       3. 3D INTERACTIVE PARALLAX & LERPING
+       ========================================================================= */
+    const appEl = document.getElementById("app");
+    const parallaxLayers = document.querySelectorAll(".parallax-layer");
+    
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    
+    window.addEventListener("mousemove", (e) => {
+      mouse.targetX = e.clientX;
+      mouse.targetY = e.clientY;
+      
+      targetX = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+      targetY = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+    });
+
+    // Touch/Mobile Tilt Fallback
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma !== null && e.beta !== null) {
+        targetX = e.gamma / 30;
+        targetY = (e.beta - 45) / 30;
+        
+        targetX = Math.max(-1.2, Math.min(1.2, targetX));
+        targetY = Math.max(-1.2, Math.min(1.2, targetY));
+      }
+    });
+
+    window.addEventListener("mouseout", () => {
+      mouse.targetX = null;
+      mouse.targetY = null;
+      targetX = 0;
+      targetY = 0;
+    });
+
+    function updateParallax() {
+      currentX += (targetX - currentX) * 0.07;
+      currentY += (targetY - currentY) * 0.07;
+
+      if (mouse.targetX !== null) {
+        if (mouse.x === null) {
+          mouse.x = mouse.targetX;
+          mouse.y = mouse.targetY;
+        } else {
+          mouse.x += (mouse.targetX - mouse.x) * 0.15;
+          mouse.y += (mouse.targetY - mouse.y) * 0.15;
+        }
+      } else {
+        mouse.x = null;
+        mouse.y = null;
+      }
+
+      parallaxLayers.forEach(layer => {
+        const depth = parseFloat(layer.getAttribute("data-depth") || 0);
+        const tx = currentX * depth * 80;
+        const ty = currentY * depth * 80;
+        layer.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
+      });
+
+      requestAnimationFrame(updateParallax);
+    }
+    updateParallax();
+
+    /* =========================================================================
+       4. REPLAY BLOOM ANIMATION FLOW
+       ========================================================================= */
+    const bloomBtn = document.getElementById("bloomBtn");
+
+    bloomBtn.addEventListener("click", () => {
+      appEl.classList.remove("bloom-active");
+      
+      bloomBtn.style.transform = "scale(0.9)";
+      bloomBtn.disabled = true;
+
+      void appEl.offsetWidth;
+
+      setTimeout(() => {
+        appEl.classList.add("bloom-active");
+        bloomBtn.style.transform = "";
+        bloomBtn.disabled = false;
+        
+        triggerSparkleBurst();
+        updateQuote();
+      }, 150);
+    });
+
+    function triggerSparkleBurst() {
+      const burstX = mouse.x || (canvas.width / 2);
+      const burstY = mouse.y || (canvas.height * 0.45);
+      
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const p = new MoteParticle();
+          p.x = burstX + (Math.random() * 150 - 75);
+          p.y = burstY + (Math.random() * 150 - 75);
+          p.vy = -(Math.random() * 1.5 + 0.8);
+          p.vx = Math.random() * 1.6 - 0.8;
+          p.alpha = 0.9;
+          p.radius = Math.random() * 2.5 + 1.2;
+          particles.push(p);
+        }, i * 30);
+      }
+    }
+  </script>
+</body>
+</html>
